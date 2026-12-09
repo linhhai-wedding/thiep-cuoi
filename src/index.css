@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-paper: #fff7eb;
+  --burgundy-primary: #511419;
+  --burgundy-deep: #590310;
+  --cream-surface: #ece4d8;
+  --gold-accent: #b58b2f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-paper);
+    color: var(--burgundy-primary);
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-paper);
+    color: var(--burgundy-primary);
+    overflow-x: hidden;
+  }
+}
+
+/* Warm textured wedding paper surface (inline SVG grain works on any subpath) */
+.paper-canvas {
+  background-color: #fff7eb;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(181, 139, 47, 0.06), transparent 42%),
+    radial-gradient(circle at 82% 68%, rgba(81, 20, 25, 0.05), transparent 46%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.32 0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 220px 220px;
+}
+
+.papernote-background {
+  background-color: #fffaf2;
+  background-image:
+    linear-gradient(to bottom, rgba(81, 20, 25, 0.045) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.32 0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 100% 34px, 220px 220px;
+  background-position: 0 12px, 0 0;
+}
+
+@keyframes drFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes drFloatSubtle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-0.5deg);
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.75) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--drift, 18px)) scale(1.15) rotate(16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(181, 139, 47, 0.4);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 10px rgba(181, 139, 47, 0);
+  }
+}
+
+.animate-dr-float {
+  animation: drFloat 5.2s ease-in-out infinite;
+}
+
+.animate-polaroid-float {
+  animation: drFloatSubtle 6s ease-in-out infinite;
+}
+
+.animate-float-heart {
+  animation: floatHeart var(--duration, 10s) linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 8s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dr-float,
+  .animate-polaroid-float,
+  .animate-float-heart,
+  .animate-spin-slow,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+}

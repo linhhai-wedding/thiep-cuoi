@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" fill="none">
+  <g stroke="#511419" stroke-opacity="0.09" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle classical wedding arch & manor silhouette -->
+    <path d="M60 400 H840" />
+    <path d="M130 400 V240 H230 V400" />
+    <path d="M130 240 L180 185 L230 240" />
+    <path d="M670 400 V240 H770 V400" />
+    <path d="M670 240 L720 185 L770 240" />
+    <!-- Center pavilion -->
+    <path d="M260 400 V195 H640 V400" />
+    <path d="M245 195 L450 85 L655 195 Z" />
+    <path d="M450 85 V52" />
+    <circle cx="450" cy="44" r="6" />
+    <!-- Arched windows & colonnade -->
+    <path d="M310 400 V270 C310 235 360 235 360 270 V400" />
+    <path d="M410 400 V240 C410 190 490 190 490 240 V400" />
+    <path d="M540 400 V270 C540 235 590 235 590 270 V400" />
+    <!-- Delicate arch ribs -->
+    <path d="M165 400 V300 C165 280 195 280 195 300 V400" />
+    <path d="M705 400 V300 C705 280 735 280 735 300 V400" />
+  </g>
+</svg>
