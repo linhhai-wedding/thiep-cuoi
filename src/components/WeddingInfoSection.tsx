@@ -1,11 +1,22 @@
 import React, { useMemo } from 'react';
 import { CalendarDays, Clock } from 'lucide-react';
-import { weddingConfig } from '../config/wedding';
+import { activeSide, weddingConfig } from '../config/wedding';
 import { cleanPendingLabel } from '../utils/assets';
 import { FloralCornerSpray } from './FloralDecoration';
 
 export const WeddingInfoSection: React.FC = () => {
   const { parents, couple, ceremony } = weddingConfig;
+
+  const parentColumns =
+    activeSide === 'nha-trai'
+      ? [
+          { heading: 'Nhà Trai', side: parents.groomSide },
+          { heading: 'Nhà Gái', side: parents.brideSide },
+        ]
+      : [
+          { heading: 'Nhà Gái', side: parents.brideSide },
+          { heading: 'Nhà Trai', side: parents.groomSide },
+        ];
 
   const solarDateFormatted = useMemo(() => {
     const d = new Date(ceremony.solarDateISO);
@@ -41,35 +52,20 @@ export const WeddingInfoSection: React.FC = () => {
 
           {/* Two-column Parents */}
           <div className="mt-6 grid grid-cols-1 gap-6 border-b border-gold/25 pb-7 sm:grid-cols-2 sm:gap-8">
-            <div className="space-y-1.5">
-              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-                Nhà Gái
-              </h3>
-              <p className="font-serif text-lg font-medium text-paper">
-                {parents.brideSide.father}
-              </p>
-              <p className="font-serif text-lg font-medium text-paper">
-                {parents.brideSide.mother}
-              </p>
-              <p className="pt-1 font-sans text-xs text-cream-surface/75">
-                {parents.brideSide.address}
-              </p>
-            </div>
-
-            <div className="space-y-1.5">
-              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-                Nhà Trai
-              </h3>
-              <p className="font-serif text-lg font-medium text-paper">
-                {parents.groomSide.father}
-              </p>
-              <p className="font-serif text-lg font-medium text-paper">
-                {parents.groomSide.mother}
-              </p>
-              <p className="pt-1 font-sans text-xs text-cream-surface/75">
-                {parents.groomSide.address}
-              </p>
-            </div>
+            {parentColumns.map(({ heading, side }) => (
+              <div key={heading} className="space-y-1.5">
+                <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
+                  {heading}
+                </h3>
+                {side.father ? (
+                  <p className="font-serif text-lg font-medium text-paper">{side.father}</p>
+                ) : null}
+                {side.mother ? (
+                  <p className="font-serif text-lg font-medium text-paper">{side.mother}</p>
+                ) : null}
+                <p className="pt-1 font-sans text-xs text-cream-surface/75">{side.address}</p>
+              </div>
+            ))}
           </div>
 
           {/* Ceremony Title & Couple Full Names */}
