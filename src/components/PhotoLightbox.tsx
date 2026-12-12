@@ -126,6 +126,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
               <img
                 src={resolveAssetUrl(photo.src)}
                 alt={photo.alt}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
             </button>

@@ -51,12 +51,13 @@ export const GiftBoxModal: React.FC = () => {
 
   const handleSaveQr = async (account: GiftAccount) => {
     const url = getQrSrc(account);
-    const filename = `vietqr-${account.bankId}-${account.accountNumber}.png`;
 
     try {
       const response = await fetch(url, { mode: 'cors' });
       if (!response.ok) throw new Error('Fetch failed');
       const blob = await response.blob();
+      const ext = blob.type.includes('svg') ? 'svg' : 'png';
+      const filename = `vietqr-${account.bankId}-${account.accountNumber}.${ext}`;
       const blobUrl = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = blobUrl;
